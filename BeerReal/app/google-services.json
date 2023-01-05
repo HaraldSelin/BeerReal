@@ -1,41 +1,33 @@
 {
   "project_info": {
-    "project_number": "1091090588262",
-    "project_id": "beerreal-ef688",
-    "storage_bucket": "beerreal-ef688.appspot.com"
+    "project_number": "3200660162",
+    "project_id": "beerreal-f95c2",
+    "storage_bucket": "beerreal-f95c2.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1091090588262:android:9cd0e94c5d171d598a83a7",
+        "mobilesdk_app_id": "1:3200660162:android:b3585383684280abdf415b",
         "android_client_info": {
           "package_name": "com.example.beerreal"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1091090588262-ppf1j10efnqb8u8a0qtlnam5psp49grp.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.beerreal",
-            "certificate_hash": "80b07547a009b3ede883241568942cc14812454c"
-          }
-        },
-        {
-          "client_id": "1091090588262-teil9tl7eikdljmmos8e91irn8gcqsg6.apps.googleusercontent.com",
+          "client_id": "3200660162-ks92l6k50d9kfel0t3vvfuutcsf5ec5h.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyB5Ehcakz8V9h8illPUyA3fVRCv9N8GJnQ"
+          "current_key": "AIzaSyC_TRhoASMuBl6Oi4RUfpmuEF5Nl5XRTZQ"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "1091090588262-teil9tl7eikdljmmos8e91irn8gcqsg6.apps.googleusercontent.com",
+              "client_id": "3200660162-ks92l6k50d9kfel0t3vvfuutcsf5ec5h.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
