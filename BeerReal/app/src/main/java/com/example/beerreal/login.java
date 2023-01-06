@@ -36,6 +36,7 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.database.FirebaseDatabase;
 
 
 public class login extends AppCompatActivity implements View.OnClickListener {
@@ -139,6 +140,22 @@ public class login extends AppCompatActivity implements View.OnClickListener {
 
                         if(authResult.getAdditionalUserInfo().isNewUser()) {
                             Toast.makeText(login.this, "Account Created \n" +email, Toast.LENGTH_LONG).show();
+
+                            User user = new User(uid, email);
+
+                            FirebaseDatabase.getInstance().getReferenceFromUrl("https://beerreal-f95c2-default-rtdb.firebaseio.com/")
+                                    .child(FirebaseAuth.getInstance().getCurrentUser().getUid())
+                                    .setValue(user).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
+                                            if(task.isSuccessful()) {
+                                                Toast.makeText(login.this, "User has been registered successfully!", Toast.LENGTH_LONG).show();
+                                            }else {
+                                                Toast.makeText(login.this, "Failed to register, try again.", Toast.LENGTH_LONG).show();
+                                            }
+                                        }
+                                    });
+
                         }
                         else {
                             Log.d(TAG, "onSuccess: Existing user \n" +email);
