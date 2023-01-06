@@ -5,7 +5,6 @@ import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
@@ -20,13 +19,11 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import com.google.android.gms.auth.api.identity.BeginSignInRequest;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -162,7 +159,7 @@ public class login extends AppCompatActivity implements View.OnClickListener {
                             Toast.makeText(login.this, "Existing user \n"+email, Toast.LENGTH_LONG).show();
                         }
 
-                        startActivity(new Intent(login.this, Homepage.class));
+                        startActivity(new Intent(login.this, Profilepage.class));
                         finish();
                     }
                 })
@@ -215,7 +212,7 @@ public class login extends AppCompatActivity implements View.OnClickListener {
 
                     assert user != null;
                     if(user.isEmailVerified()) {
-                        startActivity(new Intent(login.this, Homepage.class));
+                        startActivity(new Intent(login.this, Profilepage.class));
 
                     }else {
                         user.sendEmailVerification();
