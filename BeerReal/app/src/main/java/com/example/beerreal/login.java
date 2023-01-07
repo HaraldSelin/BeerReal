@@ -148,7 +148,7 @@ public class login extends AppCompatActivity implements View.OnClickListener {
                         Toast.makeText(login.this, "Existing user \n"+email, Toast.LENGTH_LONG).show();
                     }
 
-                    startActivity(new Intent(login.this, Profilepage.class));
+                    startActivity(new Intent(login.this, HomeFeed.class));
                     finish();
                 })
                 .addOnFailureListener(e -> Log.d(TAG, "onFailure: Login failed"+e.getMessage()));
@@ -193,7 +193,7 @@ public class login extends AppCompatActivity implements View.OnClickListener {
 
                 assert user != null;
                 if(user.isEmailVerified()) {
-                    startActivity(new Intent(login.this, Profilepage.class));
+                    startActivity(new Intent(login.this, HomeFeed.class));
 
                 }else {
                     user.sendEmailVerification();
