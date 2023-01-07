@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "3200660162",
+    "firebase_url": "https://beerreal-f95c2-default-rtdb.firebaseio.com",
     "project_id": "beerreal-f95c2",
     "storage_bucket": "beerreal-f95c2.appspot.com"
   },
@@ -13,6 +14,14 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "3200660162-28rm565gvcup09207gocm23petrlgiuh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.beerreal",
+            "certificate_hash": "afbca84cf6a2c49935089e3b8cc60d82be55b2f7"
+          }
+        },
         {
           "client_id": "3200660162-ks92l6k50d9kfel0t3vvfuutcsf5ec5h.apps.googleusercontent.com",
           "client_type": 3
