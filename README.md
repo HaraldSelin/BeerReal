@@ -1,9 +1,20 @@
 Beskrivning:
-BeerReal är ett socialtnätverk där användare kan dela bilder i ett flöde på det dem dricker. Platsen där bilden togs kan visas på en karta för användarna. Användare kan lägga till vänner i appen för att se deras bilder i sitt eget flöde, under varje bild finns också ett kommentarsfält.
+BeerReal är ett socialtnätverk där användare kan dela bilder i ett flöde på det dem dricker. De kan lägga till vänner vilket då visar vännernas bilder på flödet.
 
-Varje användare har tillgång till en minnesbank av bilder från föregående dagar så att de kan blicka tillbaka.
+Man kan lägga till vänner via deras mejl-adresser sedan söka i sin befintliga vänlista. Man kan också logga in med Google samt med vanlig mejlinlogg. Det går även att återställa lösenordet till sitt konto samt se sin kontoinformation.
 
 Specifikationer:
 - Appen sparar inga bilder själv utan bilderna sparas i en databas
-- Varje bild har tiden den publicerades, platsen, vilken typ av dryck samt en rubrik
-- Användare kan gilla andras inlägg samt kommentera dem.
+- Man ser ändast bilder från vänner och sig själv i flödet
+- Man måste registrera sig och bekräfta sin e-post adress för att använda appen
+
+Tekniska krav
+- Hantering av användar-input
+- Användande av egenskriven Adapter
+- Sökningsfunktion
+
+Entreprenöriella krav
+- Firestore
+- Firebase Cloud Storage
+- Kontohantering
+- Tredjepartsinloggning
