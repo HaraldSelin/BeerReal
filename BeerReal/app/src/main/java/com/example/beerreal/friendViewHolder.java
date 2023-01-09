@@ -17,24 +17,10 @@ public class friendViewHolder extends RecyclerView.ViewHolder{
     TextView textName, textEmail;
     Button addFriend;
 
-    public friendViewHolder(@NonNull View itemView, SelectedInterface selectedInterface) {
+    public friendViewHolder(@NonNull View itemView) {
         super(itemView);
         textName = itemView.findViewById(R.id.text_view_name);
         textEmail = itemView.findViewById(R.id.text_view_email);
-
-        itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(selectedInterface != null) {
-                    int pos = getAdapterPosition();
-
-                    if(pos != RecyclerView.NO_POSITION) {
-
-                        selectedInterface.OnItemClick(pos, textName.getText().toString(), textEmail.getText().toString());
-                    }
-                }
-            }
-        });
 
     }
 

@@ -24,7 +24,7 @@ import java.util.List;
 
 public class HomeFeed extends AppCompatActivity {
 
-    private Button  uploadImage, friendButton;
+    private Button uploadImage, friendButton, addFriendButton;
     private ImageView enterProfile;
     private RecyclerView mRecyclerView;
     private ImageAdapter mAdapter;
@@ -39,6 +39,15 @@ public class HomeFeed extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home_feed);
+
+        addFriendButton = findViewById(R.id.addFriendButton);
+
+        addFriendButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeFeed.this, addFriends.class));
+            }
+        });
 
         friendButton = findViewById(R.id.friendButton);
 
@@ -59,10 +68,10 @@ public class HomeFeed extends AppCompatActivity {
 
         mUploads = new ArrayList<>();
         mAdapter = new ImageAdapter(HomeFeed.this, mUploads);
-        mRecyclerView.setAdapter(mAdapter);
+
 
         mDatabaseRef = FirebaseDatabase.getInstance();
-
+        mAdapter = new ImageAdapter(HomeFeed.this, mUploads);
         mDatabaseRef.getReference(id + "/uploads").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -72,7 +81,6 @@ public class HomeFeed extends AppCompatActivity {
                 }
                 mAdapter = new ImageAdapter(HomeFeed.this, mUploads);
                 mRecyclerView.setAdapter(mAdapter);
-
             }
 
             @Override
@@ -80,6 +88,39 @@ public class HomeFeed extends AppCompatActivity {
                 Toast.makeText(HomeFeed.this, error.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+
+
+        mDatabaseRef.getReference("users/" + id + "/friends").addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot postSnapshot : snapshot.getChildren()) {
+                    DataSnapshot foundUser = snapshot.getChildren().iterator().next();
+                    String foundUserId = foundUser.getKey();
+                    mDatabaseRef.getReference().child(foundUserId).child("/uploads").addValueEventListener(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            for (DataSnapshot postSnapshot : snapshot.getChildren()) {
+                                Upload upload = postSnapshot.getValue(Upload.class);
+                                mUploads.add(upload);
+                            }
+                            mAdapter = new ImageAdapter(HomeFeed.this, mUploads);
+                            mRecyclerView.setAdapter(mAdapter);
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+                            Toast.makeText(HomeFeed.this, error.getMessage(), Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(HomeFeed.this, error.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+
 
         enterProfile = findViewById(R.id.enterProfile);
 
@@ -101,3 +142,4 @@ public class HomeFeed extends AppCompatActivity {
 
     }
 }
+

@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class friendActivity extends AppCompatActivity implements SelectedInterface {
+public class friendActivity extends AppCompatActivity {
     private SelectedInterface selectedInterface;
     private EditText searchBar;
     private Button searchButton;
@@ -63,8 +63,8 @@ public class friendActivity extends AppCompatActivity implements SelectedInterfa
         mRecyclerView = findViewById(R.id.recyclerView);
         mRecyclerView.setHasFixedSize(true);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        mDatabaseRef = FirebaseDatabase.getInstance().getReference("users/");
-
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("users/" + id + "/friends");
+        displayAllFriends();
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -83,7 +83,7 @@ public class friendActivity extends AppCompatActivity implements SelectedInterfa
                                     users.add(user);
                                 }
                             }
-                            mRecyclerView.setAdapter(new friendAdapter(friendActivity.this, users, selectedInterface));
+                            mRecyclerView.setAdapter(new friendAdapter(friendActivity.this, users));
 
                         }
 
@@ -99,23 +99,24 @@ public class friendActivity extends AppCompatActivity implements SelectedInterfa
         });
     }
 
-    @Override
-    public void OnItemClick(int pos, String username, String email) {
-        User user = new User(username, email);
-        mDatabaseRef = FirebaseDatabase.getInstance().getReference();
-        mDatabaseRef.child(id).child("/friends").setValue(user)
-                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                    @Override
-                    public void onSuccess(Void aVoid) {
-                        Log.d(TAG, "successful");
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        Log.d(TAG, "failed");
-                    }
-                });
+    private void displayAllFriends() {
+        mDatabaseRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
 
+                    for(DataSnapshot postSnapshot : snapshot.getChildren()) {
+                        User user = postSnapshot.getValue(User.class);
+                        users.add(user);
+                    mRecyclerView.setAdapter(new friendAdapter(friendActivity.this, users));
+
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(friendActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
     }
+
 }

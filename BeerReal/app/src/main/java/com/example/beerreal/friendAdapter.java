@@ -22,21 +22,19 @@ import com.google.firebase.storage.StorageReference;
 import java.util.List;
 
 public class friendAdapter extends RecyclerView.Adapter<friendViewHolder> {
-    private final SelectedInterface selectedInterface;
     Context mContext;
     List<User> user;
 
-    public friendAdapter(Context mContext, List<User> user, SelectedInterface selectedInterface) {
+    public friendAdapter(Context mContext, List<User> user) {
         this.mContext = mContext;
         this.user = user;
-        this.selectedInterface = selectedInterface;
     }
 
     @NonNull
     @Override
     public friendViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(mContext).inflate(R.layout.friend_item, parent, false);
-        final friendViewHolder holder = new friendViewHolder(v, selectedInterface);
+        final friendViewHolder holder = new friendViewHolder(v);
         return holder;
     }
 
