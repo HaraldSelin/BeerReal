@@ -1,17 +1,16 @@
 package com.example.beerreal;
 
+
 public class Upload {
     private String mName;
     private String mImageUrl;
 
-    public Upload() {
+    public Upload() {}
 
-    }
     public Upload(String name, String imageUrl) {
         if(name.trim().equals("")) {
             name = "No name";
         }
-
         mName = name;
         mImageUrl = imageUrl;
     }

@@ -1,7 +1,6 @@
 package com.example.beerreal;
 
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,14 +14,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
         register = (TextView) findViewById(R.id.register);
         register.setOnClickListener(this);
-
         login = (TextView) findViewById(R.id.loginBtn);
         login.setOnClickListener(this);
     }
-
 
     @Override
     public void onClick(View v) {
@@ -32,7 +28,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 break;
             case R.id.loginBtn:
                 startActivity(new Intent(this, login.class));
-
         }
     }
 }

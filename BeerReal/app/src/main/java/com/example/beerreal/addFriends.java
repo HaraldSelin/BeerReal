@@ -5,14 +5,10 @@ import static android.service.controls.ControlsProviderService.TAG;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -20,30 +16,30 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
 
 public class addFriends extends AppCompatActivity {
+    // Declare EditText and Button for searching for friends
     private EditText searchBar;
-    private Button addButton;
+    // Declare variables for the current user's id and username
     private String id;
-    private String username;
-    private FirebaseUser user;
     private DatabaseReference usersRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_friends);
-
-        user = FirebaseAuth.getInstance().getCurrentUser();
+        // Initialize the FirebaseUser object and the DatabaseReference object
+        // Declare a FirebaseUser object and a DatabaseReference object for accessing the users in the database
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        assert user != null;
         id = user.getUid();
-        username = user.getDisplayName();
+        String username = user.getDisplayName();
         usersRef = FirebaseDatabase.getInstance().getReference("/users");
 
         searchBar = findViewById(R.id.searchBar);
-        addButton = findViewById(R.id.addButton);
+        Button addButton = findViewById(R.id.addButton);
 
+        // Set an OnClickListener for the addButton that searches for the user with the entered email and adds them as a friend
         addButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -64,10 +60,8 @@ public class addFriends extends AppCompatActivity {
                                     User foundUser = snapshot.getChildren().iterator().next().getValue(User.class);
                                     DataSnapshot foundUserSnapshot = snapshot.getChildren().iterator().next();
                                     String foundUserId = foundUserSnapshot.getKey();
-                                    // Add the found user as a friend
                                     usersRef.child(id).child("friends").child(foundUserId).push().setValue(foundUser);
 
-                                    // Display a success message
                                     Toast.makeText(addFriends.this, "Friend added", Toast.LENGTH_SHORT).show();
                                 } else {
                                     // Display an error message if the user is not found

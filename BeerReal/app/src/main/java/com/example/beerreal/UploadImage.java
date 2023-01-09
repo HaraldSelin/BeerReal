@@ -6,15 +6,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
-
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.ContentResolver;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -22,14 +18,11 @@ import android.os.Handler;
 import android.provider.MediaStore;
 import android.util.Log;
 import android.view.View;
-import android.webkit.MimeTypeMap;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
-
-import com.google.android.gms.auth.api.signin.internal.Storage;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.auth.FirebaseAuth;
@@ -40,8 +33,6 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.OnProgressListener;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
-
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -61,7 +52,6 @@ public class UploadImage extends AppCompatActivity {
     private String Username;
     private FirebaseUser user;
     String currentPhotoPath;
-
     private static final int ACTIVITY_REQUEST_CODE = 1000;
     private static final int PERMISSION_REQUEST_CODE = 2000;
 
@@ -95,10 +85,22 @@ public class UploadImage extends AppCompatActivity {
                 uploadFile(contentUri);
             }
         });
-
     }
 
+    /**
+
+     This function uploads an image to the Firebase Storage and adds a new entry to the Firebase Realtime Database.
+
+     The file's name is taken from the mEditTextimage field, and is appended with the username of the currently logged in user.
+
+     The download URL of the file is obtained after the file is successfully uploaded to the Firebase Storage.
+
+     This URL is then used to create a new Upload object, which is added to the Realtime Database with a unique ID as the key.
+
+     During the upload process, the progress listener updates the progress bar with the upload progress.
+     */
     private void uploadFile(Uri contentUri) {
+        //Make filename the current time in milliseconds so that no duplicates can occurr
         final StorageReference image = mStorageRef.child(System.currentTimeMillis()
                 + "");
         image.putFile(contentUri).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
@@ -112,8 +114,6 @@ public class UploadImage extends AppCompatActivity {
                         mProgressBar.setProgress(0);
                     }
                 }, 5000);
-
-
 
                 image.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                     @Override
@@ -139,9 +139,9 @@ public class UploadImage extends AppCompatActivity {
                 mProgressBar.setProgress((int) progress);
             }
         });
-
     }
 
+    //Asks permission from android to use the camera
     private void askCameraPermissions() {
         if((ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) &&
                 ((ContextCompat.checkSelfPermission(UploadImage.this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
@@ -150,12 +150,9 @@ public class UploadImage extends AppCompatActivity {
         }else {
             dispatchTakePictureIntent();
         }
-
-
-
     }
 
-
+    //Creates the picture intent and starts the picture taking activity
     @SuppressLint("QueryPermissionsNeeded")
     private void dispatchTakePictureIntent() {
         Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
@@ -167,7 +164,6 @@ public class UploadImage extends AppCompatActivity {
                 ex.printStackTrace();
             }
             // Continue only if the File was successfully created
-
             if (photoFile != null) {
                 Uri photoURI = FileProvider.getUriForFile(this,
                         "com.example.android.fileprovider",
@@ -177,7 +173,7 @@ public class UploadImage extends AppCompatActivity {
             }
     }
 
-
+    //After user has taken a picture this function handles the data and sends it to the imageview
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -190,14 +186,11 @@ public class UploadImage extends AppCompatActivity {
                 contentUri = Uri.fromFile(f);
                 mediaScanIntent.setData(contentUri);
                 this.sendBroadcast(mediaScanIntent);
-                //uploadFile(contentUri);
-
-
             }
-
-
         }
     }
+
+    //Creates the image file that gets uploaded to firebase
     private File createImageFile() throws IOException {
         String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
         String imageFileName = "JPEG_" + timeStamp + "_";
@@ -207,12 +200,11 @@ public class UploadImage extends AppCompatActivity {
                 ".jpg",
                 storageDir
         );
-
         currentPhotoPath = image.getAbsolutePath();
         return image;
     }
 
-
+    //Result of the permission from android
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -224,5 +216,4 @@ public class UploadImage extends AppCompatActivity {
             }
         }
     }
-
 }

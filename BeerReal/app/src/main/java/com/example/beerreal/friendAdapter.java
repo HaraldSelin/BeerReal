@@ -1,26 +1,16 @@
 package com.example.beerreal;
 
 import android.content.Context;
-import android.provider.ContactsContract;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
-
 import java.util.List;
 
+/**
+ * Adapter for displaying a list of User objects in a RecyclerView.
+ */
 public class friendAdapter extends RecyclerView.Adapter<friendViewHolder> {
     Context mContext;
     List<User> user;
@@ -34,8 +24,7 @@ public class friendAdapter extends RecyclerView.Adapter<friendViewHolder> {
     @Override
     public friendViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(mContext).inflate(R.layout.friend_item, parent, false);
-        final friendViewHolder holder = new friendViewHolder(v);
-        return holder;
+        return new friendViewHolder(v);
     }
 
     @Override

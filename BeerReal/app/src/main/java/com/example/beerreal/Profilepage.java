@@ -2,14 +2,12 @@ package com.example.beerreal;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -21,12 +19,9 @@ import com.google.firebase.database.ValueEventListener;
 public class Profilepage extends AppCompatActivity {
 
     private Button logout;
-
     private FirebaseUser user;
     private DatabaseReference reference;
-
     private String userId;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,7 +51,6 @@ public class Profilepage extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 User userProfile = snapshot.getValue(User.class);
-
                 if(userProfile != null) {
                     String username = userProfile.Username;
                     String email = userProfile.Email;
@@ -64,8 +58,6 @@ public class Profilepage extends AppCompatActivity {
                     greetingTextView.setText("Welcome, " + username + "!");
                     usernameTextView.setText(username);
                     emailTextView.setText(email);
-
-
                 }
             }
 
@@ -74,7 +66,5 @@ public class Profilepage extends AppCompatActivity {
                 Toast.makeText(Profilepage.this, "Something went wrong :(", Toast.LENGTH_LONG).show();
             }
         });
-
-
     }
 }

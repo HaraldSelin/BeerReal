@@ -4,7 +4,6 @@ package com.example.beerreal;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
@@ -17,7 +16,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -36,43 +34,28 @@ import java.util.Objects;
 public class login extends AppCompatActivity implements View.OnClickListener {
 
     ImageView googleBtn;
-
     private EditText editTextEmail, editTextPassword;
-
     private TextView forgotPassword;
     private FirebaseAuth mAuth;
-
     private GoogleSignInClient googleSignInClient;
     private static final String TAG = "GOOGLE_SIGN_IN_TAG";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
-
         forgotPassword = findViewById(R.id.forgotPassword);
-
         forgotPassword.setOnClickListener(this);
-
         Button signIn = findViewById(R.id.userLogin);
         signIn.setOnClickListener(this);
-
         editTextEmail = findViewById(R.id.loginEmail);
         editTextPassword = findViewById(R.id.loginPassword);
-
         GoogleSignInOptions googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))
                 .requestEmail()
                 .build();
         googleSignInClient = GoogleSignIn.getClient(this, googleSignInOptions);
-
-
-
-
-
         mAuth = FirebaseAuth.getInstance();
-
         googleBtn = findViewById(R.id.google_btn);
         googleBtn.setOnClickListener(this);
     }
@@ -91,7 +74,6 @@ public class login extends AppCompatActivity implements View.OnClickListener {
             case R.id.forgotPassword:
                 startActivity(new Intent(login.this, resetPasswordActivity.class));
                 break;
-
         }
     }
 
@@ -112,7 +94,6 @@ public class login extends AppCompatActivity implements View.OnClickListener {
                     try {
                         GoogleSignInAccount account = accountTask.getResult(ApiException.class);
                         firebaseAuthWithGoogleAccount(account);
-
                     } catch (Exception e) {
                         Log.d(TAG, "onActivityResult: " + e.getMessage());
                     }
@@ -120,27 +101,24 @@ public class login extends AppCompatActivity implements View.OnClickListener {
             });
 
     private void firebaseAuthWithGoogleAccount(GoogleSignInAccount account) {
+        // Begin the Firebase authentication process using the Google account's ID token
         Log.d(TAG, "firebaseAuthWithGoogleAccount: begin firebase auth with google account");
         AuthCredential credential = GoogleAuthProvider.getCredential(account.getIdToken(), null);
         mAuth.signInWithCredential(credential)
                 .addOnSuccessListener(authResult -> {
+                    // If the authentication is successful, log in and retrieve the user's information
                     Log.d(TAG, "onSuccess: Logged in");
-
                     FirebaseUser firebaseUser = mAuth.getCurrentUser();
-
                     assert firebaseUser != null;
                     String uid = firebaseUser.getUid();
                     String name = account.getDisplayName();
                     String email = firebaseUser.getEmail();
-
                     Log.d(TAG, "onSuccess: Email"+email);
                     Log.d(TAG, "onSuccess: UID"+uid);
-
+                    // Check if the user is new or an existing user and if user is new register them otherwise login
                     if(Objects.requireNonNull(authResult.getAdditionalUserInfo()).isNewUser()) {
                         Toast.makeText(login.this, "Account Created \n" +email, Toast.LENGTH_LONG).show();
-
                         User user = new User(name, email);
-
                         FirebaseDatabase.getInstance().getReferenceFromUrl("https://beerreal-f95c2-default-rtdb.firebaseio.com/users")
                                 .child(Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid())
                                 .setValue(user).addOnCompleteListener(task -> {
@@ -150,21 +128,18 @@ public class login extends AppCompatActivity implements View.OnClickListener {
                                         Toast.makeText(login.this, "Failed to register, try again.", Toast.LENGTH_LONG).show();
                                     }
                                 });
-
                     }
                     else {
                         Log.d(TAG, "onSuccess: Existing user \n" +email);
                         Toast.makeText(login.this, "Existing user \n"+email, Toast.LENGTH_LONG).show();
                     }
-
                     startActivity(new Intent(login.this, HomeFeed.class));
                     finish();
                 })
                 .addOnFailureListener(e -> Log.d(TAG, "onFailure: Login failed"+e.getMessage()));
-
     }
 
-
+    //Function for logging in without google, uses firebase standard signInWithEmailAndPassword
     private  void userLogin() {
         String email = editTextEmail.getText().toString().trim();
         String password = editTextPassword.getText().toString().trim();
@@ -193,30 +168,20 @@ public class login extends AppCompatActivity implements View.OnClickListener {
             return;
         }
 
-
-
         mAuth.signInWithEmailAndPassword(email, password).addOnCompleteListener(task -> {
             if(task.isSuccessful()) {
-
                 FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-
                 assert user != null;
                 if(user.isEmailVerified()) {
                     startActivity(new Intent(login.this, HomeFeed.class));
-
                 }else {
                     user.sendEmailVerification();
                     Toast.makeText(login.this, "Check your email to verify your account.", Toast.LENGTH_LONG).show();
                 }
-
-
             }
             else {
                 Toast.makeText(login.this, "Failed to login, please try again.", Toast.LENGTH_LONG).show();
             }
         });
-
-
-
     }
 }
