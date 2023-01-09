@@ -15,6 +15,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -38,6 +39,7 @@ public class login extends AppCompatActivity implements View.OnClickListener {
 
     private EditText editTextEmail, editTextPassword;
 
+    private TextView forgotPassword;
     private FirebaseAuth mAuth;
 
     private GoogleSignInClient googleSignInClient;
@@ -48,6 +50,10 @@ public class login extends AppCompatActivity implements View.OnClickListener {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
+
+        forgotPassword = findViewById(R.id.forgotPassword);
+
+        forgotPassword.setOnClickListener(this);
 
         Button signIn = findViewById(R.id.userLogin);
         signIn.setOnClickListener(this);
@@ -81,6 +87,9 @@ public class login extends AppCompatActivity implements View.OnClickListener {
                 break;
             case R.id.google_btn:
                 googleSignIn();
+                break;
+            case R.id.forgotPassword:
+                startActivity(new Intent(login.this, resetPasswordActivity.class));
                 break;
 
         }

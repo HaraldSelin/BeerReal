@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class friendActivity extends AppCompatActivity {
-    private SelectedInterface selectedInterface;
     private EditText searchBar;
     private Button searchButton;
     private friendAdapter mAdapter;
