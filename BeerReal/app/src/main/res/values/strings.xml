@@ -19,4 +19,5 @@
     <string name="uploading">Upload image to profile</string>
     <string name="choose_file">Choose file</string>
     <string name="upload_image">Upload image</string>
+    <string name="open_camera">Open Camera</string>
 </resources>
