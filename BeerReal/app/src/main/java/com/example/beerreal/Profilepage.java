@@ -44,7 +44,7 @@ public class Profilepage extends AppCompatActivity {
         });
 
         user = FirebaseAuth.getInstance().getCurrentUser();
-        reference = FirebaseDatabase.getInstance().getReferenceFromUrl("https://beerreal-f95c2-default-rtdb.firebaseio.com/")
+        reference = FirebaseDatabase.getInstance().getReferenceFromUrl("https://beerreal-f95c2-default-rtdb.firebaseio.com/users")
                 .child(FirebaseAuth.getInstance().getCurrentUser().getUid());
         userId = user.getUid();
 

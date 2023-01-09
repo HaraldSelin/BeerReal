@@ -24,6 +24,7 @@ import android.util.Log;
 import android.view.View;
 import android.webkit.MimeTypeMap;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
@@ -51,13 +52,13 @@ public class UploadImage extends AppCompatActivity {
 
     private StorageReference mStorageRef;
     private DatabaseReference mDatabaseRef;
-
-    private Uri mImageUri;
+    private EditText mEditTextimage;
+    private Uri contentUri;
     private ImageView imageView;
-    private Button openCamera;
+    private Button openCamera,  uploadImage;
     private ProgressBar mProgressBar;
     private String id;
-
+    private String Username;
     private FirebaseUser user;
     String currentPhotoPath;
 
@@ -72,13 +73,15 @@ public class UploadImage extends AppCompatActivity {
 
         user = FirebaseAuth.getInstance().getCurrentUser();
         id = user.getUid();
+        Username = user.getDisplayName();
 
         mStorageRef = FirebaseStorage.getInstance().getReference(id + "/uploads");
         mDatabaseRef = FirebaseDatabase.getInstance().getReference(id + "/uploads");
         mProgressBar = findViewById(R.id.progressbar);
-
+        mEditTextimage = findViewById(R.id.editTextImageName);
         imageView = findViewById(R.id.imageView);
         openCamera = findViewById(R.id.openCamera);
+        uploadImage = findViewById(R.id.uploadImage);
         openCamera.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -86,12 +89,12 @@ public class UploadImage extends AppCompatActivity {
             }
         });
 
-    }
-
-    private String getFileExtension(Uri uri) {
-        ContentResolver cR = getContentResolver();
-        MimeTypeMap mime = MimeTypeMap.getSingleton();
-        return mime.getExtensionFromMimeType(cR.getType(uri));
+        uploadImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                uploadFile(contentUri);
+            }
+        });
 
     }
 
@@ -110,9 +113,14 @@ public class UploadImage extends AppCompatActivity {
                     }
                 }, 5000);
 
+
+
                 image.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                     @Override
                     public void onSuccess(Uri uri) {
+                        Upload upload = new Upload(mEditTextimage.getText().toString().trim() + " - " + Username, uri.toString());
+                        String uploadId = mDatabaseRef.push().getKey();
+                        mDatabaseRef.child(uploadId).setValue(upload);
                         Log.d("tag", "onSuccess: Uploaded Image URl is " + uri.toString());
                     }
                 });
@@ -179,10 +187,10 @@ public class UploadImage extends AppCompatActivity {
                 imageView.setImageURI(Uri.fromFile(f));
 
                 Intent mediaScanIntent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
-                Uri contentUri = Uri.fromFile(f);
+                contentUri = Uri.fromFile(f);
                 mediaScanIntent.setData(contentUri);
                 this.sendBroadcast(mediaScanIntent);
-                uploadFile(contentUri);
+                //uploadFile(contentUri);
 
 
             }

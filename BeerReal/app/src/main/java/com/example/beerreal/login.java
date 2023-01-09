@@ -132,7 +132,7 @@ public class login extends AppCompatActivity implements View.OnClickListener {
 
                         User user = new User(name, email);
 
-                        FirebaseDatabase.getInstance().getReferenceFromUrl("https://beerreal-f95c2-default-rtdb.firebaseio.com/")
+                        FirebaseDatabase.getInstance().getReferenceFromUrl("https://beerreal-f95c2-default-rtdb.firebaseio.com/users")
                                 .child(Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid())
                                 .setValue(user).addOnCompleteListener(task -> {
                                     if(task.isSuccessful()) {

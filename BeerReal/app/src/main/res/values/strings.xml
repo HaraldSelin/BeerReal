@@ -20,4 +20,7 @@
     <string name="choose_file">Choose file</string>
     <string name="upload_image">Upload image</string>
     <string name="open_camera">Open Camera</string>
+    <string name="friends">Friends</string>
+    <string name="search">Search</string>
+    <string name="add_friend">Add friend</string>
 </resources>

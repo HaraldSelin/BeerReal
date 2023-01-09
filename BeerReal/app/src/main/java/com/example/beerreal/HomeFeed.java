@@ -2,8 +2,6 @@ package com.example.beerreal;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -18,7 +16,6 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
@@ -27,14 +24,11 @@ import java.util.List;
 
 public class HomeFeed extends AppCompatActivity {
 
-    private Button  uploadImage;
-
+    private Button  uploadImage, friendButton;
     private ImageView enterProfile;
-
     private RecyclerView mRecyclerView;
     private ImageAdapter mAdapter;
-
-    private DatabaseReference mDatabaseRef;
+    private FirebaseDatabase mDatabaseRef;
     private List<Upload> mUploads;
     private String id;
 
@@ -45,6 +39,15 @@ public class HomeFeed extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home_feed);
+
+        friendButton = findViewById(R.id.friendButton);
+
+        friendButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeFeed.this, friendActivity.class));
+            }
+        });
 
         user = FirebaseAuth.getInstance().getCurrentUser();
         id = user.getUid();
@@ -58,9 +61,9 @@ public class HomeFeed extends AppCompatActivity {
         mAdapter = new ImageAdapter(HomeFeed.this, mUploads);
         mRecyclerView.setAdapter(mAdapter);
 
-        mDatabaseRef = FirebaseDatabase.getInstance().getReference(id + "/uploads");
+        mDatabaseRef = FirebaseDatabase.getInstance();
 
-        mDatabaseRef.addValueEventListener(new ValueEventListener() {
+        mDatabaseRef.getReference(id + "/uploads").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 for (DataSnapshot postSnapshot : snapshot.getChildren()) {
