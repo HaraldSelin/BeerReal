@@ -42,7 +42,7 @@ public class friendActivity extends AppCompatActivity {
         mRecyclerView = findViewById(R.id.recyclerView);
         mRecyclerView.setHasFixedSize(true);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        mDatabaseRef = FirebaseDatabase.getInstance().getReference("users/" + id + "/friends");
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("users/");
         displayAllFriends();
         // Set an OnClickListener for the searchButton that searches the user's friends for a match to the search query
         searchButton.setOnClickListener(new View.OnClickListener() {
@@ -76,6 +76,7 @@ public class friendActivity extends AppCompatActivity {
 
     //When no friend has been searched for all of the friends are displayed
     private void displayAllFriends() {
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("users/" + id + "/friends");
         mDatabaseRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
